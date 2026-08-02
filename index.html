@@ -41,7 +41,8 @@
   .subscribe-btn:hover { background: #9a7d09; }
   .subscribe-btn svg { width: 16px; height: 16px; }
   .content { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem; }
-  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .filters:last-of-type { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
   .filter-btn { font-family: "Source Sans 3", sans-serif; font-size: 13px; font-weight: 400; padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--white); color: var(--text-muted); cursor: pointer; transition: all 0.15s; }
   .filter-btn:hover { border-color: var(--green-mid); color: var(--green-mid); }
   .filter-btn.active { background: var(--green-dark); border-color: var(--green-dark); color: var(--white); }
@@ -279,15 +280,18 @@
   </div>
 
   <div class="filters">
-    <button class="filter-btn active" onclick="filter('all',this)"><span data-en>All acts</span><span data-fr>Tous les groupes</span></button>
-    <button class="filter-btn" onclick="filter('Wed 29 Jul',this)"><span data-en>Wed 29 Jul</span><span data-fr>Mer 29 Jul</span></button>
-    <button class="filter-btn" onclick="filter('Thu 30 Jul',this)"><span data-en>Thu 30 Jul</span><span data-fr>Jeu 30 Jul</span></button>
-    <button class="filter-btn" onclick="filter('Fri 31 Jul',this)"><span data-en>Fri 31 Jul</span><span data-fr>Ven 31 Jul</span></button>
-    <button class="filter-btn" onclick="filter('Sat 1 Aug',this)"><span data-en>Sat 1 Aug</span><span data-fr>Sam 1 Aoû</span></button>
-    <button class="filter-btn" onclick="filter('Sun 2 Aug',this)"><span data-en>Sun 2 Aug</span><span data-fr>Dim 2 Aoû</span></button>
-    <button class="filter-btn" onclick="filter('Main Stage',this)"><span data-en>Main Stage</span><span data-fr>Grande Scène</span></button>
-    <button class="filter-btn" onclick="filter('Day Stage',this)"><span data-en>Day Stage</span><span data-fr>Scène de Jour</span></button>
-    <button class="filter-btn" onclick="filter('Street Festival',this)"><span data-en>Street Festival</span><span data-fr>Festival de Rue</span></button>
+    <button class="filter-btn" data-day="all" onclick="filterDay('all',this)"><span data-en>All days</span><span data-fr>Tous les jours</span></button>
+    <button class="filter-btn" data-day="Wed 29 Jul" onclick="filterDay('Wed 29 Jul',this)"><span data-en>Wed 29 Jul</span><span data-fr>Mer 29 Jul</span></button>
+    <button class="filter-btn" data-day="Thu 30 Jul" onclick="filterDay('Thu 30 Jul',this)"><span data-en>Thu 30 Jul</span><span data-fr>Jeu 30 Jul</span></button>
+    <button class="filter-btn" data-day="Fri 31 Jul" onclick="filterDay('Fri 31 Jul',this)"><span data-en>Fri 31 Jul</span><span data-fr>Ven 31 Jul</span></button>
+    <button class="filter-btn" data-day="Sat 1 Aug" onclick="filterDay('Sat 1 Aug',this)"><span data-en>Sat 1 Aug</span><span data-fr>Sam 1 Aoû</span></button>
+    <button class="filter-btn" data-day="Sun 2 Aug" onclick="filterDay('Sun 2 Aug',this)"><span data-en>Sun 2 Aug</span><span data-fr>Dim 2 Aoû</span></button>
+  </div>
+  <div class="filters">
+    <button class="filter-btn active" data-stage="all" onclick="filterStage('all',this)"><span data-en>All stages</span><span data-fr>Toutes les scènes</span></button>
+    <button class="filter-btn" data-stage="Main Stage" onclick="filterStage('Main Stage',this)"><span data-en>Main Stage</span><span data-fr>Grande Scène</span></button>
+    <button class="filter-btn" data-stage="Day Stage" onclick="filterStage('Day Stage',this)"><span data-en>Day Stage</span><span data-fr>Scène de Jour</span></button>
+    <button class="filter-btn" data-stage="Street Festival" onclick="filterStage('Street Festival',this)"><span data-en>Street Festival</span><span data-fr>Festival de Rue</span></button>
   </div>
   <div id="band-list"></div>
 </main>
@@ -297,7 +301,7 @@
     &nbsp;&middot;&nbsp;
     <span data-en>Concerts calendar: <a href="https://kengray.github.io/laroche-bluegrass-2026/LaRoche2026-Festival.ics">kengray.github.io/laroche-bluegrass-2026</a> &nbsp;&middot;&nbsp; Updated automatically from the festival schedule</span><span data-fr>Calendrier concerts : <a href="https://kengray.github.io/laroche-bluegrass-2026/LaRoche2026-Festival-FR.ics">kengray.github.io/laroche-bluegrass-2026</a> &nbsp;&middot;&nbsp; Mis à jour automatiquement depuis le programme officiel</span>
   </p>
-  <p style="margin-top:0.5rem;">&copy; 2026 Ken Gray &nbsp;&middot;&nbsp; Poster &copy; Paul Boutet / Roch&apos;&eacute;v&eacute;nements &nbsp;&middot;&nbsp; <span data-en>Built with</span><span data-fr>Réalisé avec</span> <a href="https://claude.ai" target="_blank">Claude</a> &nbsp;&middot;&nbsp; v2.7</p>
+  <p style="margin-top:0.5rem;">&copy; 2026 Ken Gray &nbsp;&middot;&nbsp; Poster &copy; Paul Boutet / Roch&apos;&eacute;v&eacute;nements &nbsp;&middot;&nbsp; <span data-en>Built with</span><span data-fr>Réalisé avec</span> <a href="https://claude.ai" target="_blank">Claude</a> &nbsp;&middot;&nbsp; v2.9</p>
 </footer>
 <script>
 const BASE = 'https://kengray.github.io/laroche-bluegrass-2026/';
@@ -331,7 +335,7 @@ function setLang(lang, btn) {
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   updateCalDisplay();
-  render(currentFilter);
+  render(currentDayFilter, currentStageFilter);
 }
 const bands = [
   { date:"Thu 30 Jul", name:"Workshop Students & Teachers", country:"Europe", stage:"Main Stage", time:"17:30", notes:"Teaching camp students take the main stage to close the 3-day residential camp. Instructors: Kristy Cox (songwriting), Jason Bailey (mandolin), Carter Lester (banjo), Ellie Hakanson (fiddle), Tyler Griffith (bass), Ondra Kozák (guitar), Raphael Maillet (fiddle), Patrick Peillon (guitar), Dorian Ricaux (mandolin), Thierry Loyer (dobro), Christian Labonne (banjo), Marie Clemence (mandolin/guitar beginners), Gilles Rézard (banjo beginners/camp leader)", notes_fr:"Les étudiants du camp d\'enseignement prennent la grande scène pour clore le camp résidentiel de 3 jours. Professeurs : Kristy Cox (composition), Jason Bailey (mandoline), Carter Lester (banjo), Ellie Hakanson (violon), Tyler Griffith (basse), Ondra Kozák (guitare), Raphael Maillet (violon), Patrick Peillon (guitare), Dorian Ricaux (mandoline), Thierry Loyer (dobro), Christian Labonne (banjo), Marie Clemence (mandoline/guitare débutants), Gilles Rézard (banjo débutants/responsable du camp)", website:"", video:"", spotify:"", venue:"", venue_map:"", venue_website:"" },
@@ -390,7 +394,22 @@ const dayNames = {
   fr: {'Wed 29 Jul':'Mercredi 29 juillet','Thu 30 Jul':'Jeudi 30 juillet','Fri 31 Jul':'Vendredi 31 juillet','Sat 1 Aug':'Samedi 1er août','Sun 2 Aug':'Dimanche 2 août'}
 };
 const days = ['Wed 29 Jul','Thu 30 Jul','Fri 31 Jul','Sat 1 Aug','Sun 2 Aug'];
-let currentFilter = 'all';
+let currentDayFilter = 'all';
+let currentStageFilter = 'all';
+function getDefaultFilter() {
+  const dayDates = {
+    'Wed 29 Jul': [2026,6,29],
+    'Thu 30 Jul': [2026,6,30],
+    'Fri 31 Jul': [2026,6,31],
+    'Sat 1 Aug':  [2026,7,1],
+    'Sun 2 Aug':  [2026,7,2]
+  };
+  const now = new Date();
+  for (const [day, [y, m, d]] of Object.entries(dayDates)) {
+    if (now.getFullYear() === y && now.getMonth() === m && now.getDate() === d) return day;
+  }
+  return 'all';
+}
 function pillClass(s) {
   if (s === 'Main Stage') return 'pill-main';
   if (s === 'Day Stage') return 'pill-day';
@@ -405,16 +424,18 @@ function pillLabel(s) {
   }
   return s;
 }
-function render(filterBy) {
-  currentFilter = filterBy;
+function render(dayFilter, stageFilter) {
+  currentDayFilter = dayFilter;
+  currentStageFilter = stageFilter;
   const container = document.getElementById('band-list');
   let html = '';
   days.forEach(day => {
+    if (dayFilter !== 'all' && dayFilter !== day) return;
     const dayBands = bands.filter(b => {
-      if (filterBy === 'all') return b.date === day;
-      if (filterBy === day)   return b.date === day;
-      if (filterBy === 'Main Stage' || filterBy === 'Day Stage') return b.date === day && b.stage === filterBy;
-      if (filterBy === 'Street Festival') return b.date === day && b.stage.indexOf('Street Festival') === 0;
+      if (b.date !== day) return false;
+      if (stageFilter === 'all') return true;
+      if (stageFilter === 'Main Stage' || stageFilter === 'Day Stage') return b.stage === stageFilter;
+      if (stageFilter === 'Street Festival') return b.stage.indexOf('Street Festival') === 0;
       return false;
     }).sort((a, b) => a.time.localeCompare(b.time));
     if (!dayBands.length) return;
@@ -446,10 +467,15 @@ function render(filterBy) {
   });
   container.innerHTML = html || '<p style="color:var(--text-muted);padding:1rem 0;">No acts found.</p>';
 }
-function filter(value, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+function filterDay(value, btn) {
+  document.querySelectorAll('.filter-btn[data-day]').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  render(value);
+  render(value, currentStageFilter);
+}
+function filterStage(value, btn) {
+  document.querySelectorAll('.filter-btn[data-stage]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render(currentDayFilter, value);
 }
 function expandCard(e, el) {
   e.stopPropagation();
@@ -474,7 +500,13 @@ function copyUrl() {
     btns.forEach(b => { b.textContent = 'Copied!'; setTimeout(() => b.textContent = 'Copy', 2000); });
   });
 }
-render('all');
+(function() {
+  const defaultDay = getDefaultFilter();
+  const defaultBtn = document.querySelector(`[data-day="${defaultDay}"]`) || document.querySelector('[data-day="all"]');
+  document.querySelectorAll('.filter-btn[data-day]').forEach(b => b.classList.remove('active'));
+  defaultBtn.classList.add('active');
+  render(defaultDay, currentStageFilter);
+})();
 </script>
 </body>
 </html>
