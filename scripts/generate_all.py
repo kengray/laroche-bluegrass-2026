@@ -32,7 +32,7 @@ with open(data_path, encoding="utf-8") as f:
 FESTIVAL_LOCATION  = data["festival"]["location"]
 CAMP_LOCATION      = data["festival"]["camp_location"]
 FESTIVAL_NAME      = data["festival"]["name"]
-SITE_VERSION       = "2.7"
+SITE_VERSION       = "2.9"
 
 # ---------------------------------------------------------------------------
 # Load venue data (street festival terraces and offsite venues) for precise
@@ -131,11 +131,11 @@ for row in data["main_stage"]:
     args     = (DATE_MAP[row["date"]], row["start"], row["end"])
     notes_fr = row.get("notes_fr") or row["notes"]
     festival_events_en.append(make_ics_event(
-        uid, f"🎸 {row['name']} — Main Stage | {FESTIVAL_NAME}",
+        uid, f"🪕 {row['name']} — Main Stage | {FESTIVAL_NAME}",
         *args, row["notes"], FESTIVAL_LOCATION
     ))
     festival_events_fr.append(make_ics_event(
-        uid, f"🎸 {row['name']} — Grande Scène | {FESTIVAL_NAME_FR}",
+        uid, f"🪕 {row['name']} — Grande Scène | {FESTIVAL_NAME_FR}",
         *args, notes_fr, FESTIVAL_LOCATION
     ))
     counter += 1
@@ -146,11 +146,11 @@ for row in data["day_stage"]:
     args     = (DATE_MAP[row["date"]], row["start"], row["end"])
     notes_fr = row.get("notes_fr") or row["notes"]
     festival_events_en.append(make_ics_event(
-        uid, f"🎸 {row['name']} — Day Stage | {FESTIVAL_NAME}",
+        uid, f"🪕 {row['name']} — Day Stage | {FESTIVAL_NAME}",
         *args, row["notes"], FESTIVAL_LOCATION
     ))
     festival_events_fr.append(make_ics_event(
-        uid, f"🎸 {row['name']} — Scène de Jour | {FESTIVAL_NAME_FR}",
+        uid, f"🪕 {row['name']} — Scène de Jour | {FESTIVAL_NAME_FR}",
         *args, notes_fr, FESTIVAL_LOCATION
     ))
     counter += 1
@@ -166,11 +166,11 @@ for row in data["street_festival"]:
     notes_fr = row.get("notes_fr") or row["notes"]
     location = street_location(row)
     festival_events_en.append(make_ics_event(
-        uid, f"🎸 {row['name']} — {stage} | {FESTIVAL_NAME}",
+        uid, f"🪕 {row['name']} — {stage} | {FESTIVAL_NAME}",
         *args, row["notes"], location
     ))
     festival_events_fr.append(make_ics_event(
-        uid, f"🎸 {row['name']} — {stage_fr} | {FESTIVAL_NAME_FR}",
+        uid, f"🪕 {row['name']} — {stage_fr} | {FESTIVAL_NAME_FR}",
         *args, notes_fr, location
     ))
     counter += 1
@@ -490,7 +490,8 @@ html_content = f'''<!DOCTYPE html>
   .subscribe-btn:hover {{ background: #9a7d09; }}
   .subscribe-btn svg {{ width: 16px; height: 16px; }}
   .content {{ max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem; }}
-  .filters {{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }}
+  .filters {{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }}
+  .filters:last-of-type {{ margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }}
   .filter-btn {{ font-family: "Source Sans 3", sans-serif; font-size: 13px; font-weight: 400; padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--white); color: var(--text-muted); cursor: pointer; transition: all 0.15s; }}
   .filter-btn:hover {{ border-color: var(--green-mid); color: var(--green-mid); }}
   .filter-btn.active {{ background: var(--green-dark); border-color: var(--green-dark); color: var(--white); }}
@@ -728,15 +729,18 @@ html_content = f'''<!DOCTYPE html>
   </div>
 
   <div class="filters">
-    <button class="filter-btn active" onclick="filter('all',this)"><span data-en>All acts</span><span data-fr>Tous les groupes</span></button>
-    <button class="filter-btn" onclick="filter('Wed 29 Jul',this)"><span data-en>Wed 29 Jul</span><span data-fr>Mer 29 Jul</span></button>
-    <button class="filter-btn" onclick="filter('Thu 30 Jul',this)"><span data-en>Thu 30 Jul</span><span data-fr>Jeu 30 Jul</span></button>
-    <button class="filter-btn" onclick="filter('Fri 31 Jul',this)"><span data-en>Fri 31 Jul</span><span data-fr>Ven 31 Jul</span></button>
-    <button class="filter-btn" onclick="filter('Sat 1 Aug',this)"><span data-en>Sat 1 Aug</span><span data-fr>Sam 1 Aoû</span></button>
-    <button class="filter-btn" onclick="filter('Sun 2 Aug',this)"><span data-en>Sun 2 Aug</span><span data-fr>Dim 2 Aoû</span></button>
-    <button class="filter-btn" onclick="filter('Main Stage',this)"><span data-en>Main Stage</span><span data-fr>Grande Scène</span></button>
-    <button class="filter-btn" onclick="filter('Day Stage',this)"><span data-en>Day Stage</span><span data-fr>Scène de Jour</span></button>
-    <button class="filter-btn" onclick="filter('Street Festival',this)"><span data-en>Street Festival</span><span data-fr>Festival de Rue</span></button>
+    <button class="filter-btn" data-day="all" onclick="filterDay('all',this)"><span data-en>All days</span><span data-fr>Tous les jours</span></button>
+    <button class="filter-btn" data-day="Wed 29 Jul" onclick="filterDay('Wed 29 Jul',this)"><span data-en>Wed 29 Jul</span><span data-fr>Mer 29 Jul</span></button>
+    <button class="filter-btn" data-day="Thu 30 Jul" onclick="filterDay('Thu 30 Jul',this)"><span data-en>Thu 30 Jul</span><span data-fr>Jeu 30 Jul</span></button>
+    <button class="filter-btn" data-day="Fri 31 Jul" onclick="filterDay('Fri 31 Jul',this)"><span data-en>Fri 31 Jul</span><span data-fr>Ven 31 Jul</span></button>
+    <button class="filter-btn" data-day="Sat 1 Aug" onclick="filterDay('Sat 1 Aug',this)"><span data-en>Sat 1 Aug</span><span data-fr>Sam 1 Aoû</span></button>
+    <button class="filter-btn" data-day="Sun 2 Aug" onclick="filterDay('Sun 2 Aug',this)"><span data-en>Sun 2 Aug</span><span data-fr>Dim 2 Aoû</span></button>
+  </div>
+  <div class="filters">
+    <button class="filter-btn active" data-stage="all" onclick="filterStage('all',this)"><span data-en>All stages</span><span data-fr>Toutes les scènes</span></button>
+    <button class="filter-btn" data-stage="Main Stage" onclick="filterStage('Main Stage',this)"><span data-en>Main Stage</span><span data-fr>Grande Scène</span></button>
+    <button class="filter-btn" data-stage="Day Stage" onclick="filterStage('Day Stage',this)"><span data-en>Day Stage</span><span data-fr>Scène de Jour</span></button>
+    <button class="filter-btn" data-stage="Street Festival" onclick="filterStage('Street Festival',this)"><span data-en>Street Festival</span><span data-fr>Festival de Rue</span></button>
   </div>
   <div id="band-list"></div>
 </main>
@@ -780,7 +784,7 @@ function setLang(lang, btn) {{
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   updateCalDisplay();
-  render(currentFilter);
+  render(currentDayFilter, currentStageFilter);
 }}
 const bands = {bands_js};
 const dayNames = {{
@@ -788,7 +792,22 @@ const dayNames = {{
   fr: {{'Wed 29 Jul':'Mercredi 29 juillet','Thu 30 Jul':'Jeudi 30 juillet','Fri 31 Jul':'Vendredi 31 juillet','Sat 1 Aug':'Samedi 1er août','Sun 2 Aug':'Dimanche 2 août'}}
 }};
 const days = ['Wed 29 Jul','Thu 30 Jul','Fri 31 Jul','Sat 1 Aug','Sun 2 Aug'];
-let currentFilter = 'all';
+let currentDayFilter = 'all';
+let currentStageFilter = 'all';
+function getDefaultFilter() {{
+  const dayDates = {{
+    'Wed 29 Jul': [2026,6,29],
+    'Thu 30 Jul': [2026,6,30],
+    'Fri 31 Jul': [2026,6,31],
+    'Sat 1 Aug':  [2026,7,1],
+    'Sun 2 Aug':  [2026,7,2]
+  }};
+  const now = new Date();
+  for (const [day, [y, m, d]] of Object.entries(dayDates)) {{
+    if (now.getFullYear() === y && now.getMonth() === m && now.getDate() === d) return day;
+  }}
+  return 'all';
+}}
 function pillClass(s) {{
   if (s === 'Main Stage') return 'pill-main';
   if (s === 'Day Stage') return 'pill-day';
@@ -803,16 +822,18 @@ function pillLabel(s) {{
   }}
   return s;
 }}
-function render(filterBy) {{
-  currentFilter = filterBy;
+function render(dayFilter, stageFilter) {{
+  currentDayFilter = dayFilter;
+  currentStageFilter = stageFilter;
   const container = document.getElementById('band-list');
   let html = '';
   days.forEach(day => {{
+    if (dayFilter !== 'all' && dayFilter !== day) return;
     const dayBands = bands.filter(b => {{
-      if (filterBy === 'all') return b.date === day;
-      if (filterBy === day)   return b.date === day;
-      if (filterBy === 'Main Stage' || filterBy === 'Day Stage') return b.date === day && b.stage === filterBy;
-      if (filterBy === 'Street Festival') return b.date === day && b.stage.indexOf('Street Festival') === 0;
+      if (b.date !== day) return false;
+      if (stageFilter === 'all') return true;
+      if (stageFilter === 'Main Stage' || stageFilter === 'Day Stage') return b.stage === stageFilter;
+      if (stageFilter === 'Street Festival') return b.stage.indexOf('Street Festival') === 0;
       return false;
     }}).sort((a, b) => a.time.localeCompare(b.time));
     if (!dayBands.length) return;
@@ -844,10 +865,15 @@ function render(filterBy) {{
   }});
   container.innerHTML = html || '<p style="color:var(--text-muted);padding:1rem 0;">No acts found.</p>';
 }}
-function filter(value, btn) {{
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+function filterDay(value, btn) {{
+  document.querySelectorAll('.filter-btn[data-day]').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  render(value);
+  render(value, currentStageFilter);
+}}
+function filterStage(value, btn) {{
+  document.querySelectorAll('.filter-btn[data-stage]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render(currentDayFilter, value);
 }}
 function expandCard(e, el) {{
   e.stopPropagation();
@@ -872,7 +898,13 @@ function copyUrl() {{
     btns.forEach(b => {{ b.textContent = 'Copied!'; setTimeout(() => b.textContent = 'Copy', 2000); }});
   }});
 }}
-render('all');
+(function() {{
+  const defaultDay = getDefaultFilter();
+  const defaultBtn = document.querySelector(`[data-day="${{defaultDay}}"]`) || document.querySelector('[data-day="all"]');
+  document.querySelectorAll('.filter-btn[data-day]').forEach(b => b.classList.remove('active'));
+  defaultBtn.classList.add('active');
+  render(defaultDay, currentStageFilter);
+}})();
 </script>
 </body>
 </html>'''
