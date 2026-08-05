@@ -4,6 +4,8 @@ Bilingual (English/French) festival website, calendar generator, and printable s
 
 **Live site:** https://kengray.github.io/laroche-bluegrass-2026/
 
+See `STATUS.md` for what's outstanding and what's been deliberately deferred, worth a read before picking this back up each spring.
+
 ## How it works
 
 `data/schedule.json` and `data/venues.json` are the single source of truth for every act, time slot, venue, and bilingual description. `scripts/generate_all.py` reads both files and generates everything else:
@@ -48,4 +50,5 @@ images/
   poster.jpg        hero banner background image
 index.html          generated — do not hand-edit
 *.ics, *.xlsx        generated — do not hand-edit
+STATUS.md           decisions made/deferred, notes for next season
 ```
