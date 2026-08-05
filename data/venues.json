@@ -112,16 +112,6 @@
       "maps_url": "https://www.google.com/maps/place/Noor+jahan+restaurant+Indien/@46.0660477,6.3118049,17z/data=!3m1!4b1!4m6!3m5!1s0x478c753e8c09800b:0x980a386bb1a8dafb!8m2!3d46.0660477!4d6.3118049!16s%2Fg%2F11qq35g7p9"
     },
     {
-      "id": "point_rouge",
-      "name": "Le Point Rouge",
-      "phone": "+33 4 50 03 19 05",
-      "description": "Restaurant.",
-      "type": "restaurant",
-      "lat": 46.0662767,
-      "lng": 6.3130821,
-      "place_id": "ChIJXQoA_txzjEcR-a5-_Laeb-0"
-    },
-    {
       "id": "alliance",
       "name": "L'Alliance",
       "phone": "+33 4 50 82 55 17",
